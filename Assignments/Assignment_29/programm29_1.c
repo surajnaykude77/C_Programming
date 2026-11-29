@@ -64,7 +64,7 @@ int main()
         return EXIT_FAILURE;
     }
 
-    printf("Enter th elements : \n");
+    printf("Enter the elements : \n");
     for(iCnt = 0; iCnt < iSize; iCnt++)
     {
         scanf("%d",&ptr[iCnt]);
@@ -72,7 +72,9 @@ int main()
 
     iRet = CountEven(ptr,iSize);
 
-    printf("frequency of even number is : %d",iRet);
+    printf("frequency of even number is : %d\n",iRet);
+
+    free(ptr);
 
     return EXIT_SUCCESS;
 }
