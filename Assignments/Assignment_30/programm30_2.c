@@ -1,7 +1,7 @@
 //////////////////////////////////////////////////////////////////////////
 //
 //  Q. Accept N numbers from user and accept one another number as NO,
-//     return index of first occurence of that NO.
+//     return index of first occurrence of that NO.
 //
 //////////////////////////////////////////////////////////////////////////
 
@@ -21,32 +21,31 @@
 
 #include<stdio.h>
 #include<stdlib.h>
-#include<stdbool.h>
 
 //////////////////////////////////////////////////////////////////////////
 //
-// Function Name  : Frequency
+// Function Name  : FirstOcc
 // Input          : Integer array, Integer, Integer
 // Output         : Integer
-// Description    : Returns frequency of given number NO in the array
-// Date           : 29/11/2026
+// Description    : Returns index of first occurrence of NO in the array
+// Date           : 02/12/2026
 // Author         : Suraj Navanath Naykude
 //
 //////////////////////////////////////////////////////////////////////////
 
-bool Check(int Arr[], int iLength, int iNo)
+int FirstOcc(int Arr[], int iLength, int iNo)
 {
-    int iCount = 0;
     int iCnt = 0;
 
     for(iCnt = 0; iCnt < iLength; iCnt++)
     {
         if(Arr[iCnt] == iNo)
         {
-            return true;
+            return iCnt;
+            break;
         }
     }
-    return false;
+    return -1;
 }
 
 int main()
@@ -55,7 +54,7 @@ int main()
     int iSize = 0;
     int iCnt = 0;
     int iValue = 0;
-    bool bRet = false;
+    int iRet = 0;
 
     printf("Enter the no of elements : \n");
     scanf("%d", &iSize);
@@ -83,16 +82,9 @@ int main()
     printf("Enter the number to search : \n");
     scanf("%d", &iValue);
 
-    bRet = Check(ptr, iSize, iValue);
+    iRet = FirstOcc(ptr, iSize, iValue);
 
-    if(bRet)
-    {
-        printf("No is present");
-    }
-    else
-    {
-        printf("No is not present");
-    }
+    printf("First occurrence of %d is : %d\n", iValue, iRet);
 
     free(ptr);
     ptr = NULL;

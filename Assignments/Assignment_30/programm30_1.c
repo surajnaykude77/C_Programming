@@ -1,7 +1,7 @@
 //////////////////////////////////////////////////////////////////////////
 //
 //  Q. Accept N numbers from user and accept one another number as NO,
-//     check whether NO is predent or not.
+//     check whether NO is present or not.
 //
 //////////////////////////////////////////////////////////////////////////
 
@@ -25,18 +25,17 @@
 
 //////////////////////////////////////////////////////////////////////////
 //
-// Function Name  : Frequency
+// Function Name  : Check
 // Input          : Integer array, Integer, Integer
-// Output         : Integer
-// Description    : Returns frequency of given number NO in the array
-// Date           : 29/11/2026
+// Output         : Boolean
+// Description    : Checks whether given number NO is present in the array
+// Date           : 02/12/2026
 // Author         : Suraj Navanath Naykude
 //
 //////////////////////////////////////////////////////////////////////////
 
 bool Check(int Arr[], int iLength, int iNo)
 {
-    int iCount = 0;
     int iCnt = 0;
 
     for(iCnt = 0; iCnt < iLength; iCnt++)
@@ -85,13 +84,13 @@ int main()
 
     bRet = Check(ptr, iSize, iValue);
 
-    if(bRet)
+    if(bRet == true)
     {
-        printf("No is present");
+        printf("No is present\n");
     }
     else
     {
-        printf("No is not present");
+        printf("No is not present\n");
     }
 
     free(ptr);
