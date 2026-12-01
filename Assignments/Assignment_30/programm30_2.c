@@ -42,7 +42,6 @@ int FirstOcc(int Arr[], int iLength, int iNo)
         if(Arr[iCnt] == iNo)
         {
             return iCnt;
-            break;
         }
     }
     return -1;
